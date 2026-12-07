@@ -68,7 +68,12 @@ useSeoMeta({
 	description: 'Sélection de projets photo de Léo Crouzille, photographe indépendant : BTP, architecture, corporate.',
 });
 useHead({ link: [{ rel: 'canonical', href: 'https://leocrouzille.com/photos' }] });
-const projectsSlider = ref(useProjectsData.value);
+// On n'affiche que les projets qui ont de vraies photos (slides locales /projets/…).
+// Les projets encore en placeholder (incubateur-ensam, corail-et-nacre, inskip, grof)
+// sont masqués automatiquement — et réapparaîtront dès qu'on leur ajoutera des photos.
+const allProjects = useProjectsData.value ?? [];
+const hasRealPhotos = (p) => (p.acf?.slides ?? []).some((s) => s.image?.url?.startsWith('/projets/'));
+const projectsSlider = ref(allProjects.filter(hasRealPhotos));
 const itemTitlePreview = ref([null, null]);
 const itemLink = ref(null);
 const itemLocation = ref(null);

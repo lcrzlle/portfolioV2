@@ -50,8 +50,12 @@ function shuffle(arr) {
 	}
 	return a;
 }
+// Même logique que la page /photos : seuls les projets avec de vraies photos
+// (slides locales /projets/…) alimentent le fond, pour rester cohérent et éviter
+// les covers placeholder.
 const bgImages = ref(shuffle(
 	(useProjectsData.value || [])
+		.filter((p) => (p.acf?.slides ?? []).some((s) => s.image?.url?.startsWith('/projets/')))
 		.map((p) => ({ url: p.acf?.primary?.url, alt: p.acf?.title || '' }))
 		.filter((x) => x.url)
 ));
